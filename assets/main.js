@@ -347,6 +347,14 @@ document.addEventListener('DOMContentLoaded', function () {
     body.insertBefore(toc, body.firstChild);
   }
 
+  body.querySelectorAll('table').forEach(function (table) {
+    if (table.parentElement && table.parentElement.classList.contains('table-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
   body.querySelectorAll('img').forEach(function (img) {
     img.addEventListener('click', function () {
       var box = document.createElement('div');
